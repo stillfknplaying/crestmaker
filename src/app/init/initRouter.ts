@@ -1,5 +1,4 @@
 import type { Lang } from "../../i18n";
-import { initPolicyLangEvents } from "../policyEvents";
 import { initRoutes } from "../routes";
 
 type RouterDeps = {
@@ -23,8 +22,6 @@ type RouterDeps = {
  * Initializes routes (policies, guide, faq, SEO landings) and language switching.
  */
 export function initAppRouter(deps: RouterDeps) {
-  initPolicyLangEvents({ routeRoot: deps.routeRoot as HTMLDivElement, setLang: deps.setLang });
-
   const router = initRoutes({
     routeRoot: deps.routeRoot as HTMLDivElement,
     getLang: deps.getLang,

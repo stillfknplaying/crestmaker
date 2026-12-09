@@ -1,9 +1,11 @@
 import { SITE_NAME } from "./constants";
-import type { Lang } from "../i18n";
+import { LANGUAGES, LOCALES, isLang, preferredLang, textFor, type Lang } from "../i18n";
+import { buildPath } from "./routes";
 
 export type ShellRefs = {
   routeRoot: HTMLDivElement;
   applyLinks: (lang: Lang) => void;
+  bindLanguageMenu: (setLang: (lang: Lang) => void) => void;
 };
 
 /**
@@ -31,6 +33,10 @@ export function renderShell(app: HTMLElement): ShellRefs {
         </div>
 
         <div class="top-actions">
+          <details class="language-picker">
+            <summary class="btn"><span aria-hidden="true" id="languageCode">EN</span></summary>
+            <div class="language-options"></div>
+          </details>
           <label class="toggle compact" title="Switch theme">
             <img class="ico" src="/icons/theme-dark.svg" width="16" height="16" alt="Dark"/>
             <input id="themeToggle" type="checkbox" />
@@ -89,7 +95,7 @@ export function renderShell(app: HTMLElement): ShellRefs {
         </div>
 
         <div class="footer-copy">
-          <span>2026 © CrestMaker. All rights reserved.</span>
+          <span>2026 © CrestMaker. <span id="copyrightText">All rights reserved.</span></span>
         </div>
       </footer>
 
@@ -154,7 +160,59 @@ export function renderShell(app: HTMLElement): ShellRefs {
 
   const routeRoot = app.querySelector<HTMLDivElement>("#routeRoot")!;
 
+  const picker = app.querySelector<HTMLDetailsElement>(".language-picker")!;
+  const summary = picker.querySelector("summary")!;
+  const options = picker.querySelector(".language-options")!;
+  const links = LANGUAGES.map((lang) => {
+    const link = document.createElement("a");
+    link.dataset.language = lang;
+    link.lang = LOCALES[lang].tag;
+    link.hreflang = LOCALES[lang].tag;
+    link.textContent = LOCALES[lang].label;
+    options.append(link);
+    return link;
+  });
+
+  function bindLanguageMenu(setLang: (lang: Lang) => void) {
+    picker.addEventListener("click", (event) => {
+      if (!(event.target instanceof Element)) return;
+      const link = event.target.closest<HTMLAnchorElement>("a[data-language]");
+      if (!link || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const lang = link.dataset.language ?? "";
+      if (!isLang(lang)) return;
+      event.preventDefault();
+      picker.open = false;
+      setLang(lang);
+      summary.focus();
+    });
+    document.addEventListener("click", (event) => {
+      if (event.target instanceof Node && !picker.contains(event.target)) picker.open = false;
+    });
+    picker.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && picker.open) {
+        picker.open = false;
+        summary.focus();
+      }
+    });
+  }
+
   const applyLinks = (lang: Lang) => {
+    const locale = LOCALES[lang];
+    app.querySelector("#copyrightText")!.textContent = textFor(lang, "All rights reserved.");
+    app.querySelector(".top-actions .toggle")!.setAttribute("title", textFor(lang, "Switch theme"));
+    picker.querySelector("#languageCode")!.textContent = locale.code;
+    summary.setAttribute("aria-label", textFor(lang, "Language", "Язык", "Мова") + " · " + locale.label);
+    const parts = window.location.pathname.split("/");
+    const route = isLang(parts[1]) ? "/" + parts.slice(2).join("/") : window.location.pathname;
+    const preferred = preferredLang();
+    for (const link of links) {
+      const target = link.dataset.language ?? "";
+      if (!isLang(target)) continue;
+      link.href = buildPath(target, route) + window.location.search + window.location.hash;
+      if (target === lang) link.setAttribute("aria-current", "page");
+      else link.removeAttribute("aria-current");
+      link.classList.toggle("language-suggested", lang === "en" && route === "/" && target === preferred && target !== lang);
+    }
     const prefix = `/${lang}`;
     const norm = (p: string) => (p === "/" ? `${prefix}/` : `${prefix}${p}`);
 
@@ -164,20 +222,24 @@ export function renderShell(app: HTMLElement): ShellRefs {
     const footerHome = app.querySelector<HTMLAnchorElement>('[data-testid="footer-home"]');
     if (footerHome) footerHome.href = norm("/");
 
-    const map: Array<[string, string]> = [
-      ["footer-guide", "/guide"],
-      ["footer-icons", "/icons"],
-      ["footer-privacy", "/privacy"],
-      ["footer-terms", "/terms"],
-      ["footer-gdpr", "/gdpr"],
-      ["footer-cookies", "/cookies"],
+    const footerLinks = [
+      ["footer-guide", "/guide", "Guide", "Guide"],
+      ["footer-icons", "/icons", "Icons", "Gallery"],
+      ["footer-privacy", "/privacy", "Privacy", "Privacy Policy"],
+      ["footer-terms", "/terms", "Terms", "Terms of Service"],
+      ["footer-gdpr", "/gdpr", "GDPR", "GDPR"],
+      ["footer-cookies", "/cookies", "Cookies", "Cookies"],
     ];
 
-    for (const [testid, path] of map) {
-      const a = app.querySelector<HTMLAnchorElement>(`[data-testid="${testid}"]`);
-      if (a) a.href = norm(path);
+    for (const [testid, path, fallback, message] of footerLinks) {
+      const link = app.querySelector<HTMLAnchorElement>('[data-testid="' + testid + '"]');
+      if (link) {
+        link.href = norm(path);
+        link.textContent = textFor(lang, message, fallback, fallback);
+        if (lang === "en") link.textContent = fallback;
+      }
     }
   };
 
-  return { routeRoot, applyLinks };
+  return { routeRoot, applyLinks, bindLanguageMenu };
 }

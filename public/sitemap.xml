@@ -133,4 +133,27 @@
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
+  <url><loc>https://crestmaker.org/pt-br/</loc></url>
+  <url><loc>https://crestmaker.org/pt-br/guide</loc></url>
+  <url><loc>https://crestmaker.org/pt-br/icons</loc></url>
+  <url><loc>https://crestmaker.org/pt-br/privacy</loc></url>
+  <url><loc>https://crestmaker.org/pt-br/terms</loc></url>
+  <url><loc>https://crestmaker.org/pt-br/gdpr</loc></url>
+  <url><loc>https://crestmaker.org/pt-br/cookies</loc></url>
+
+  <url><loc>https://crestmaker.org/es/</loc></url>
+  <url><loc>https://crestmaker.org/es/guide</loc></url>
+  <url><loc>https://crestmaker.org/es/icons</loc></url>
+  <url><loc>https://crestmaker.org/es/privacy</loc></url>
+  <url><loc>https://crestmaker.org/es/terms</loc></url>
+  <url><loc>https://crestmaker.org/es/gdpr</loc></url>
+  <url><loc>https://crestmaker.org/es/cookies</loc></url>
+
+  <url><loc>https://crestmaker.org/el/</loc></url>
+  <url><loc>https://crestmaker.org/el/guide</loc></url>
+  <url><loc>https://crestmaker.org/el/icons</loc></url>
+  <url><loc>https://crestmaker.org/el/privacy</loc></url>
+  <url><loc>https://crestmaker.org/el/terms</loc></url>
+  <url><loc>https://crestmaker.org/el/gdpr</loc></url>
+  <url><loc>https://crestmaker.org/el/cookies</loc></url>
 </urlset>

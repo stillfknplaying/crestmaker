@@ -1,6 +1,8 @@
-type Lang = "en" | "ru" | "ua";
+import type { Lang } from "../i18n";
+import policyTranslations from "./policy-locales.json";
 
 export function privacyPolicyHtml(lang: Lang): string {
+  if (lang === "pt-br" || lang === "es" || lang === "el") return policyTranslations.privacy[lang];
   const en = `<p>We respect your privacy. This tool works entirely in your browser.</p>
 
 <h3>What data we collect</h3>

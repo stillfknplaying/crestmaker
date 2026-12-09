@@ -78,13 +78,6 @@
     width: 100%;
     justify-content: space-between;
   }
-  .toolbar-right{
-    flex: 1 1 100%;
-    width: 100%;
-    margin-left: 0;
-    justify-content: space-between;
-  }
-  .toolbar-right .btn{ flex: 1 1 0; justify-content: center; }
 
   /* URL loader: input takes full row, button stays on the right */
   .url-load input{ width: 100%; max-width: 100%; }

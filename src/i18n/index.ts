@@ -1,27 +1,49 @@
-export type Lang = "en" | "ru" | "ua";
+import locales from "./locales.json";
+import messages from "./messages.json";
+
+export const LOCALES = locales;
+export type Lang = keyof typeof LOCALES;
+export const LANGUAGES = Object.keys(LOCALES) as Lang[];
 
 const LANG_KEY = "cm_lang";
+const translations: Record<string, string[] | undefined> = messages;
+const translationIndex: Partial<Record<Lang, number>> = { "pt-br": 0, es: 1, el: 2 };
 
-function detectLang(): Lang {
+export function isLang(value: string): value is Lang {
+  return Object.hasOwn(LOCALES, value);
+}
+
+export function langFromPath(pathname: string): Lang | null {
+  const prefix = pathname.split("/")[1];
+  return isLang(prefix) ? prefix : null;
+}
+
+export function preferredLang(): Lang {
   const saved = localStorage.getItem(LANG_KEY);
-  if (saved === "en" || saved === "ru" || saved === "ua") return saved;
+  if (saved && isLang(saved)) return saved;
 
-  const nav = (navigator.language || "").toLowerCase();
-  if (nav.startsWith("ru")) return "ru";
-  if (nav.startsWith("uk") || nav.startsWith("ua")) return "ua";
+  for (const preference of navigator.languages ?? [navigator.language]) {
+    const base = preference.toLowerCase().split("-")[0];
+    const lang = base === "uk" ? "ua" : base === "pt" ? "pt-br" : base;
+    if (isLang(lang)) return lang;
+  }
   return "en";
 }
 
-// Live binding (ESM) – other modules can import { currentLang } and see updates.
-export let currentLang: Lang = detectLang();
+export let currentLang: Lang = langFromPath(window.location.pathname) ?? preferredLang();
 
-export function setLang(lang: Lang) {
+export function setLang(lang: Lang, remember = false) {
   currentLang = lang;
-  localStorage.setItem(LANG_KEY, lang);
+  if (remember) localStorage.setItem(LANG_KEY, lang);
 }
 
-export function t(en: string, ru: string, ua: string) {
-  return currentLang === "ru" ? ru : currentLang === "ua" ? ua : en;
+export function textFor(lang: Lang, en: string, ru = en, ua = en): string {
+  const index = translationIndex[lang];
+  return index === undefined ? lang === "ru" ? ru : lang === "ua" ? ua : en : translations[en]?.[index] ?? en;
+}
+
+export function t(en: string, ru?: string, ua?: string): string {
+  return textFor(currentLang, en, ru, ua);
 }
 
 function escapeHtml(s: string) {

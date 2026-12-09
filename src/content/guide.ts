@@ -1,4 +1,5 @@
-import type { Lang } from "../i18n";
+import { textFor, type Lang } from "../i18n";
+import localizedCopy from "./guide-locales.json";
 
 type Copy = {
   title: string;
@@ -59,6 +60,7 @@ type Copy = {
 };
 
 const COPY: Record<Lang, Copy> = {
+  ...localizedCopy,
   en: {
     title: "Lineage 2 crest / emblem / icon guide (clan 16×12, alliance 8×12)",
     intro1:
@@ -325,7 +327,7 @@ export function guideHtml(lang: Lang): string {
     <details class="spoiler">
       <summary>${mdEscape(c.spoilerCrop)}</summary>
       <div class="spoiler-body">
-        <img class="guide-media" loading="lazy" decoding="async" data-src="/guide/media_02.webp" alt="Crop comparison" />
+        <img class="guide-media" loading="lazy" decoding="async" data-src="/guide/media_02.webp" alt="${textFor(lang, "Crop comparison")}" />
       </div>
     </details>
 
@@ -343,7 +345,7 @@ export function guideHtml(lang: Lang): string {
     <details class="spoiler">
       <summary>${mdEscape(c.spoilerPresets)}</summary>
       <div class="spoiler-body">
-        <img class="guide-media" loading="lazy" decoding="async" data-src="/guide/media_03.webp" alt="Preset comparison" />
+        <img class="guide-media" loading="lazy" decoding="async" data-src="/guide/media_03.webp" alt="${textFor(lang, "Preset comparison")}" />
       </div>
     </details>
 
@@ -369,8 +371,8 @@ export function guideHtml(lang: Lang): string {
         <div class="crest-grid">
           ${Array.from({ length: 9 }, (_, i) => {
             const n = String(i + 1).padStart(2, "0");
-            return `<a class="crest-card" href="/guide/crest_${n}.bmp" download="crest_${n}.bmp" title="Download crest_${n}.bmp">
-              <img class="crest" loading="lazy" decoding="async" src="/guide/crest_${n}.bmp" alt="crest ${n} preview" />
+            return `<a class="crest-card" href="/guide/crest_${n}.bmp" download="crest_${n}.bmp" title="${textFor(lang, "Download")} crest_${n}.bmp">
+              <img class="crest" loading="lazy" decoding="async" src="/guide/crest_${n}.bmp" alt="${textFor(lang, "Crest preview")} ${n}" />
               <span class="crest-name">crest_${n}.bmp</span>
             </a>`;
           }).join("\n")}
@@ -386,7 +388,7 @@ export function guideHtml(lang: Lang): string {
         <div class="yt-9x16">
           <iframe
             class="yt-iframe"
-            title="YouTube video"
+            title="${textFor(lang, "YouTube video")}"
             loading="lazy"
             data-src="${mdEscape(promoEmbed)}"
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"

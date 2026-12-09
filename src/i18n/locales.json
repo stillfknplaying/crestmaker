@@ -1,0 +1,32 @@
+{
+  "en": {
+    "tag": "en",
+    "label": "English",
+    "code": "EN"
+  },
+  "ru": {
+    "tag": "ru",
+    "label": "Русский",
+    "code": "RU"
+  },
+  "ua": {
+    "tag": "uk",
+    "label": "Українська",
+    "code": "UA"
+  },
+  "pt-br": {
+    "tag": "pt-BR",
+    "label": "Português (Brasil)",
+    "code": "PT"
+  },
+  "es": {
+    "tag": "es",
+    "label": "Español",
+    "code": "ES"
+  },
+  "el": {
+    "tag": "el",
+    "label": "Ελληνικά",
+    "code": "EL"
+  }
+}

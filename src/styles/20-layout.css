@@ -53,3 +53,44 @@
 .muted{ color: var(--muted); }
 .hidden{ display:none !important; }
 
+
+.top-actions { display: flex; align-items: center; gap: 10px; }
+.language-picker { position: relative; }
+.language-picker summary { cursor: pointer; list-style: none; min-height: 40px; gap: 8px; }
+.language-picker summary::-webkit-details-marker { display: none; }
+.language-picker summary::after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-right: 1px solid currentColor;
+  border-bottom: 1px solid currentColor;
+  transform: translateY(-2px) rotate(45deg);
+}
+.language-options {
+  position: absolute;
+  z-index: 15;
+  top: calc(100% + 6px);
+  right: 0;
+  min-width: 11rem;
+  padding: 5px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--panel);
+  box-shadow: 0 10px 24px rgb(0 0 0 / 22%);
+}
+.language-options a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 42px;
+  padding: 4px 10px;
+  color: inherit;
+  border-radius: 6px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.language-options a:hover,
+.language-options a:focus-visible,
+.language-options a.language-suggested { background: var(--bg); }
+.language-options a[aria-current="page"]::after { content: "✓"; }

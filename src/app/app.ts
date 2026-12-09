@@ -45,7 +45,7 @@ export function createApp() {
 
   const app = document.querySelector<HTMLDivElement>("#app")!;
 
-  const { routeRoot, applyLinks } = renderShell(app);
+  const { routeRoot, applyLinks, bindLanguageMenu } = renderShell(app);
   initThemeToggle();
 
   // Icons gallery downloads (24×12 -> 24×12 + 16×12 + 8×12)
@@ -54,22 +54,9 @@ export function createApp() {
   // Centralized runtime state (keeps main.ts glue-only as we refactor)
   const state = createInitialState();
 
-  // -------------------- I18N (EN/RU/UA) --------------------
-  function detectLangFromPath(): Lang | null {
-    const m = window.location.pathname.match(/^\/(en|ru|ua)(\/|$)/);
-    if (!m) return null;
-    return m[1] as Lang;
-  }
-
-  // If URL contains locale prefix, prefer it over persisted language.
-  const urlLang = detectLangFromPath();
-  if (urlLang && urlLang !== currentLang) {
-    setLangCore(urlLang);
-  }
-
   let renderRouteFn: () => void = () => {}; // будет назначено после initRoutes()
 
-  function setLang(lang: Lang) {
+  function setLang(lang: Lang, remember = true) {
     // Preserve advanced toggle state across language switches
     if (state.refs?.advancedChk) {
       advancedOpen = state.refs.advancedChk.checked;
@@ -79,18 +66,17 @@ export function createApp() {
     // Preserve crop across language switches (re-render should not reset user's crop selection)
     const prevCrop = state.cropRect ? { ...state.cropRect } : null;
 
-    setLangCore(lang);
-    // Update URL locale prefix for current route
-    try { (router as any).setLangInUrl?.(lang); } catch { /* noop */ }
-    // Update shell navigation hrefs
-    applyLinks(lang);
-
+    setLangCore(lang, remember);
+    if (remember) router.setLangInUrl(lang);
 
     // Prevent tool UI init from triggering pipeline recompute which would overwrite editor progress.
     state.suspendRecompute = true;
     // rerender current route
-    renderRouteFn();
-    state.suspendRecompute = false;
+    try {
+      renderRouteFn();
+    } finally {
+      state.suspendRecompute = false;
+    }
 
     // After tool page re-render, repaint the current result buffers (including editor changes).
     if (state.palette256) {
@@ -122,7 +108,7 @@ export function createApp() {
   // init router (single source of truth)
   const router = initAppRouter({
     routeRoot,
-    setLang,
+    setLang: (lang) => setLang(lang, false),
     getLang: () => currentLang,
     t,
     escapeHtml,
@@ -136,7 +122,11 @@ export function createApp() {
     },
     renderToolPage: () => toolPage.renderToolPage(),
   });
-  renderRouteFn = router.renderRoute;
+  renderRouteFn = () => {
+    router.renderRoute();
+    applyLinks(currentLang);
+  };
+  bindLanguageMenu(setLang);
   // Apply localized navigation links (history routes with /{lang}/ prefix)
   applyLinks(currentLang);
 
@@ -229,7 +219,6 @@ export function createApp() {
 
     // language / routing
     getCurrentLang: () => currentLang,
-    setLang,
     getRenderRoute: () => renderRouteFn,
 
     // mode + aspect

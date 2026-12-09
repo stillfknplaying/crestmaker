@@ -1,0 +1,100 @@
+{
+  "/": {
+    "pt-br": {
+      "title": "Criador de emblemas para Lineage 2 - Clã 16×12 e aliança 8×12 (BMP 256)",
+      "description": "Crie emblemas de Lineage 2 e baixe BMPs de 8 bits (256 cores). Use o layout 24×12 para preparar clã e aliança juntos e exportar arquivos separados."
+    },
+    "es": {
+      "title": "Creador de emblemas para Lineage 2 - Clan 16×12 y alianza 8×12 (BMP 256)",
+      "description": "Crea emblemas de Lineage 2 y descarga BMP de 8 bits (256 colores). Usa el diseño de 24×12 para preparar clan y alianza y exportar archivos por separado."
+    },
+    "el": {
+      "title": "Δημιουργία εμβλημάτων Lineage 2 - Κλαν 16×12 και συμμαχία 8×12 (BMP 256)",
+      "description": "Δημιουργήστε εμβλήματα Lineage 2 και κατεβάστε BMP 8 bit (256 χρώματα). Σχεδιάστε κλαν και συμμαχία μαζί στη διάταξη 24×12 και εξαγάγετε ξεχωριστά αρχεία."
+    }
+  },
+  "/guide": {
+    "pt-br": {
+      "title": "Guia de emblemas de Lineage 2 - Tamanhos e BMP 256",
+      "description": "Veja como criar emblemas de clã (16×12) e aliança (8×12) em BMP de 8 bits. Aprenda a recortar, escolher predefinições e exportar os arquivos."
+    },
+    "es": {
+      "title": "Guía de emblemas de Lineage 2 - Tamaños y BMP 256",
+      "description": "Aprende a crear emblemas de clan (16×12) y alianza (8×12) en BMP de 8 bits. Descubre cómo recortar, elegir ajustes y exportar los archivos."
+    },
+    "el": {
+      "title": "Οδηγός εμβλημάτων Lineage 2 - Μεγέθη και BMP 256",
+      "description": "Μάθετε να δημιουργείτε εμβλήματα κλαν (16×12) και συμμαχίας (8×12) σε BMP 8 bit. Δείτε πώς να κάνετε περικοπή, να επιλέγετε προεπιλογές και να εξάγετε τα αρχεία."
+    }
+  },
+  "/icons": {
+    "pt-br": {
+      "title": "Galeria de emblemas de Lineage 2 - Layouts 24×12 (BMP 256)",
+      "description": "Baixe modelos prontos de Lineage 2 em BMP de 8 bits: prévia 24×12, arquivo de clã 16×12 e de aliança 8×12."
+    },
+    "es": {
+      "title": "Galería de emblemas de Lineage 2 - Diseños de 24×12 (BMP 256)",
+      "description": "Descarga diseños de Lineage 2 en BMP de 8 bits: vista previa de 24×12, archivo de clan de 16×12 y de alianza de 8×12."
+    },
+    "el": {
+      "title": "Συλλογή εμβλημάτων Lineage 2 - Διατάξεις 24×12 (BMP 256)",
+      "description": "Κατεβάστε έτοιμες διατάξεις Lineage 2 σε BMP 8 bit: προεπισκόπηση 24×12, αρχείο κλαν 16×12 και συμμαχίας 8×12."
+    }
+  },
+  "/privacy": {
+    "pt-br": {
+      "title": "Política de Privacidade - CrestMaker",
+      "description": "Leia a política de privacidade do CrestMaker, a ferramenta de emblemas de Lineage 2."
+    },
+    "es": {
+      "title": "Política de privacidad - CrestMaker",
+      "description": "Lee la política de privacidad de CrestMaker, la herramienta de emblemas de Lineage 2."
+    },
+    "el": {
+      "title": "Πολιτική απορρήτου - CrestMaker",
+      "description": "Διαβάστε την πολιτική απορρήτου του CrestMaker, του εργαλείου εμβλημάτων Lineage 2."
+    }
+  },
+  "/terms": {
+    "pt-br": {
+      "title": "Termos de Uso - CrestMaker",
+      "description": "Leia os termos de uso do CrestMaker, a ferramenta de emblemas de Lineage 2."
+    },
+    "es": {
+      "title": "Términos de uso - CrestMaker",
+      "description": "Lee los términos de uso de CrestMaker, la herramienta de emblemas de Lineage 2."
+    },
+    "el": {
+      "title": "Όροι χρήσης - CrestMaker",
+      "description": "Διαβάστε τους όρους χρήσης του CrestMaker, του εργαλείου εμβλημάτων Lineage 2."
+    }
+  },
+  "/gdpr": {
+    "pt-br": {
+      "title": "GDPR - CrestMaker",
+      "description": "Informações do CrestMaker sobre o GDPR."
+    },
+    "es": {
+      "title": "RGPD - CrestMaker",
+      "description": "Información de CrestMaker sobre el RGPD."
+    },
+    "el": {
+      "title": "ΓΚΠΔ - CrestMaker",
+      "description": "Πληροφορίες του CrestMaker για τον ΓΚΠΔ."
+    }
+  },
+  "/cookies": {
+    "pt-br": {
+      "title": "Cookies - CrestMaker",
+      "description": "Informações e preferências de cookies do CrestMaker."
+    },
+    "es": {
+      "title": "Cookies - CrestMaker",
+      "description": "Información y preferencias de cookies de CrestMaker."
+    },
+    "el": {
+      "title": "Cookies - CrestMaker",
+      "description": "Πληροφορίες και προτιμήσεις cookies του CrestMaker."
+    }
+  }
+}
