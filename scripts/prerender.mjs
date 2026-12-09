@@ -22,11 +22,9 @@ const ROUTES = [
 ];
 
 function distFileFor(urlPath) {
-  // /en/guide -> dist/en/guide/index.html
-  const clean = urlPath.replace(/\/+$/, "");
-  const segs = clean.split("/").filter(Boolean);
-  if (segs.length === 0) return path.join(DIST, "index.html");
-  return path.join(DIST, ...segs, "index.html");
+  // Pages serves guide.html at /guide and index.html at the directory URL.
+  const relativePath = urlPath.slice(1);
+  return path.join(DIST, urlPath.endsWith("/") ? relativePath + "index.html" : relativePath + ".html");
 }
 
 async function waitForServer() {
@@ -64,6 +62,10 @@ async function main() {
 
         await page.goto(url, { waitUntil: "networkidle" });
         await page.waitForSelector("#routeRoot", { timeout: 15000 });
+        const expectedLang = locales[lang].tag;
+        if ((await page.locator("html").getAttribute("lang")) !== expectedLang) {
+          throw new Error(`Prerendered ${urlPath} with the wrong language`);
+        }
 
         const html = await page.content();
 
