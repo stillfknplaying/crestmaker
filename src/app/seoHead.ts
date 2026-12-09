@@ -1,4 +1,5 @@
-import type { Lang } from "../i18n";
+import { LANGUAGES, LOCALES, type Lang } from "../i18n";
+import localizedSeo from "../i18n/seo-locales.json";
 
 type Seo = { title: string; description: string };
 
@@ -6,6 +7,7 @@ type RouteKey = "/" | "/guide" | "/icons" | "/privacy" | "/terms" | "/gdpr" | "/
 
 const SEO: Record<RouteKey, Record<Lang, Seo>> = {
   "/": {
+    ...localizedSeo["/"],
     en: {
       title: "Lineage 2 Crest / Emblem / Icon Maker - Clan 16×12 + Alliance 8×12 (BMP 256)",
       description:
@@ -23,6 +25,7 @@ const SEO: Record<RouteKey, Record<Lang, Seo>> = {
     },
   },
   "/guide": {
+    ...localizedSeo["/guide"],
     en: {
       title: "Guide: Lineage 2 crest sizes (16×12 clan, 8×12 alliance) + BMP 256",
       description:
@@ -40,6 +43,7 @@ const SEO: Record<RouteKey, Record<Lang, Seo>> = {
     },
   },
   "/icons": {
+    ...localizedSeo["/icons"],
     en: {
       title: "Gallery: Lineage 2 crests / emblems / icons - 24×12 layouts (BMP 256)",
       description:
@@ -57,6 +61,7 @@ const SEO: Record<RouteKey, Record<Lang, Seo>> = {
     },
   },
   "/privacy": {
+    ...localizedSeo["/privacy"],
     en: {
       title: "Privacy Policy - CrestMaker",
       description: "Privacy policy for CrestMaker (Lineage 2 crest/emblem/icon maker).",
@@ -71,6 +76,7 @@ const SEO: Record<RouteKey, Record<Lang, Seo>> = {
     },
   },
   "/terms": {
+    ...localizedSeo["/terms"],
     en: {
       title: "Terms of Service - CrestMaker",
       description: "Terms of service for CrestMaker (Lineage 2 crest/emblem/icon maker).",
@@ -85,11 +91,13 @@ const SEO: Record<RouteKey, Record<Lang, Seo>> = {
     },
   },
   "/gdpr": {
+    ...localizedSeo["/gdpr"],
     en: { title: "GDPR - CrestMaker", description: "GDPR information for CrestMaker." },
     ru: { title: "GDPR - CrestMaker", description: "Информация GDPR для CrestMaker." },
     ua: { title: "GDPR - CrestMaker", description: "Інформація GDPR для CrestMaker." },
   },
   "/cookies": {
+    ...localizedSeo["/cookies"],
     en: { title: "Cookies - CrestMaker", description: "Cookie preferences and details for CrestMaker." },
     ru: { title: "Cookies - CrestMaker", description: "Cookie‑настройки и информация CrestMaker." },
     ua: { title: "Cookies - CrestMaker", description: "Налаштування cookies та інформація CrestMaker." },
@@ -141,9 +149,27 @@ function upsertLink(rel: string, href: string, extra?: Record<string, string>) {
 }
 
 function setHtmlLang(lang: Lang) {
-  // UA locale uses hreflang=uk
-  const htmlLang = lang === "ua" ? "uk" : lang;
-  document.documentElement.setAttribute("lang", htmlLang);
+  document.documentElement.lang = LOCALES[lang].tag;
+}
+
+const englishFaq = document.querySelector<HTMLScriptElement>("#englishFaqSchema");
+
+function updateAppSchema(lang: Lang, route: string, canonical: string, seo: Seo) {
+  if (englishFaq) englishFaq.type = lang === "en" && route === "/" ? "application/ld+json" : "application/json";
+  const schema = document.querySelector<HTMLScriptElement>("#appSchema");
+  if (schema) {
+    schema.textContent = route === "/" ? JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      name: seo.title,
+      applicationCategory: "GameApplication",
+      operatingSystem: "Web",
+      inLanguage: LOCALES[lang].tag,
+      url: canonical,
+      description: seo.description,
+    }) : "";
+    schema.type = route === "/" ? "application/ld+json" : "application/json";
+  }
 }
 
 export function applySeoHead(lang: Lang, route: string) {
@@ -160,13 +186,12 @@ export function applySeoHead(lang: Lang, route: string) {
   const canon = BASE + pagePath(lang, route);
   upsertLink("canonical", canon);
 
-  const enUrl = BASE + pagePath("en", route);
-  const ruUrl = BASE + pagePath("ru", route);
-  const ukUrl = BASE + pagePath("ua", route);
-  upsertLink("alternate", enUrl, { hreflang: "en" });
-  upsertLink("alternate", ruUrl, { hreflang: "ru" });
-  upsertLink("alternate", ukUrl, { hreflang: "uk" });
-  upsertLink("alternate", enUrl, { hreflang: "x-default" });
+  for (const alternate of LANGUAGES) {
+    upsertLink("alternate", BASE + pagePath(alternate, route), { hreflang: LOCALES[alternate].tag });
+  }
+  upsertLink("alternate", BASE + pagePath("en", route), { hreflang: "x-default" });
+
+  updateAppSchema(lang, route, canon, seo);
 
   // OG/Twitter basics
   upsertMeta("property", "og:url", canon);

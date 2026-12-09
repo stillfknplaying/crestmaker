@@ -1,6 +1,8 @@
-type Lang = "en" | "ru" | "ua";
+import type { Lang } from "../i18n";
+import policyTranslations from "./policy-locales.json";
 
 export function termsHtml(lang: Lang): string {
+  if (lang === "pt-br" || lang === "es" || lang === "el") return policyTranslations.terms[lang];
   const en = `<p>This tool is provided "as is", without warranties of any kind.</p>
 
 <ul>

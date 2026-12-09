@@ -3,7 +3,6 @@
  */
 
 import { t } from "../i18n";
-import type { Lang } from "../i18n";
 import type { PipelineMode, PixelPreset, Preset, CropAspect, CrestMode } from "../types/types";
 import type { EventsDeps } from "./eventsDeps";
 
@@ -197,13 +196,6 @@ export function initToolUIEvents(deps: EventsDeps) {
     void deps.recomputePipeline();
   });
   syncPipelineUI();
-
-  // Language switcher (tool page)
-  deps.getLangButtonsRoot()
-    .querySelectorAll<HTMLButtonElement>(".toolbar-right button[data-lang]")
-    .forEach((btn) => {
-      btn.addEventListener("click", () => deps.setLang(btn.dataset.lang as Lang));
-    });
 
   // Mode + crop ratio
   refs.modeSel.addEventListener("change", () => {
@@ -605,10 +597,10 @@ export function initToolUIEvents(deps: EventsDeps) {
           const match = m.match(/failed to fetch image \((\d+)\)/);
           if (match) {
             return t(
-              `Server returned ${match[1]}.`,
+              "Server returned {status}.",
               `Сервер вернул ${match[1]}.`,
               `Сервер повернув ${match[1]}.`
-            );
+            ).replace("{status}", match[1]);
           }
           return t(
             "Failed to fetch image from this URL.",

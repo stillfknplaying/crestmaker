@@ -1,6 +1,8 @@
 import type { Lang } from "../i18n";
+import policyTranslations from "./policy-locales.json";
 
 export function cookiesHtml(lang: Lang): string {
+  if (lang === "pt-br" || lang === "es" || lang === "el") return policyTranslations.cookies[lang];
   if (lang === "ru") {
     return `
       <p>Сайт использует cookies для работы интерфейса и для аналитики/рекламы (если включено).</p>

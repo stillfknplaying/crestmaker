@@ -1,5 +1,4 @@
 import type { ToolRefs } from "../app/dom";
-import type { Lang } from "../i18n";
 import type { CropAspect, CrestMode, PipelineMode, PixelPreset, Preset } from "../types/types";
 
 /**
@@ -8,7 +7,6 @@ import type { CropAspect, CrestMode, PipelineMode, PixelPreset, Preset } from ".
 export type EventsDeps = {
   // refs
   getRefs: () => ToolRefs | null;
-  getLangButtonsRoot: () => ParentNode; // usually document
 
   // pipeline/presets
   getPrevPipeline: () => PipelineMode;
@@ -70,9 +68,6 @@ export type EventsDeps = {
   setBrightness: (v: number) => void;
   getContrast: () => number;
   setContrast: (v: number) => void;
-
-  // language
-  setLang: (l: Lang) => void;
 
   // file loading
   loadFromFile: (file: File) => Promise<HTMLImageElement>;

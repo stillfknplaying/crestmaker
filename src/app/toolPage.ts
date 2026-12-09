@@ -20,7 +20,6 @@ export type ToolPageDeps = {
 
   // language / routing
   getCurrentLang: () => Lang;
-  setLang: (lang: Lang) => void;
   getRenderRoute: () => () => void;
 
   // mode + aspect
@@ -145,10 +144,10 @@ export function createToolPage(deps: ToolPageDeps) {
       if (p === "pixel") {
         const px = settings.getPixelPreset();
         state.refs!.presetSel.innerHTML = `
-          <option value="pixel-clean" ${px === "pixel-clean" ? "selected" : ""}>Clean</option>
-          <option value="pixel-crisp" ${px === "pixel-crisp" ? "selected" : ""}>Crisp</option>
-          <option value="pixel-stable" ${px === "pixel-stable" ? "selected" : ""}>Stable</option>
-          <option value="pixel-indexed" ${px === "pixel-indexed" ? "selected" : ""}>Indexed</option>
+          <option value="pixel-clean" ${px === "pixel-clean" ? "selected" : ""}>${escapeHtml(t("Clean"))}</option>
+          <option value="pixel-crisp" ${px === "pixel-crisp" ? "selected" : ""}>${escapeHtml(t("Crisp"))}</option>
+          <option value="pixel-stable" ${px === "pixel-stable" ? "selected" : ""}>${escapeHtml(t("Stable"))}</option>
+          <option value="pixel-indexed" ${px === "pixel-indexed" ? "selected" : ""}>${escapeHtml(t("Indexed"))}</option>
         `;
         state.refs!.presetSel.value = px;
       } else {
@@ -171,7 +170,6 @@ export function createToolPage(deps: ToolPageDeps) {
     // UI events / bindings (src/ui/events.ts)
     initToolUIEvents({
       getRefs: () => state.refs,
-      getLangButtonsRoot: () => document,
 
       // pipeline/presets
       getPrevPipeline: () => prevPipeline,
@@ -249,9 +247,6 @@ export function createToolPage(deps: ToolPageDeps) {
       setBrightness: (v) => settings.setBrightness(v),
       getContrast: () => settings.getContrast(),
       setContrast: (v) => settings.setContrast(v),
-
-      // language
-      setLang: deps.setLang,
 
       // file loading
       loadFromFile: deps.loadFromFile,

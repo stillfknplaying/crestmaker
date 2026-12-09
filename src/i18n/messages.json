@@ -1,0 +1,767 @@
+{
+  "Drop image to upload": [
+    "Solte a imagem para enviar",
+    "Suelta la imagen para subirla",
+    "Αποθέστε την εικόνα για μεταφόρτωση"
+  ],
+  "You can also paste with Ctrl+V": [
+    "Você também pode colar com Ctrl+V",
+    "También puedes pegar con Ctrl+V",
+    "Μπορείτε επίσης να κάνετε επικόλληση με Ctrl+V"
+  ],
+  "Upload image": [
+    "Enviar imagem",
+    "Subir imagen",
+    "Μεταφόρτωση εικόνας"
+  ],
+  "Download BMPs": [
+    "Baixar BMPs",
+    "Descargar BMP",
+    "Λήψη αρχείων BMP"
+  ],
+  "Send": [
+    "Compartilhar",
+    "Compartir",
+    "Κοινοποίηση"
+  ],
+  "Select layout: 24×12 (clan+alliance) or 16×12 (clan only). Download includes upload‑ready BMP files.": [
+    "Escolha o layout: 24×12 (clã e aliança) ou 16×12 (só clã). Os arquivos BMP baixados ficam prontos para uso no jogo.",
+    "Elige el diseño: 24×12 (clan y alianza) o 16×12 (solo clan). La descarga incluye archivos BMP listos para usar en el juego.",
+    "Επιλέξτε διάταξη: 24×12 (κλαν και συμμαχία) ή 16×12 (μόνο κλαν). Η λήψη περιλαμβάνει αρχεία BMP έτοιμα για το παιχνίδι."
+  ],
+  "24×12": [
+    "24×12",
+    "24×12",
+    "24×12"
+  ],
+  "16×12": [
+    "16×12",
+    "16×12",
+    "16×12"
+  ],
+  "Choose conversion type: Modern (image-q) or Pixel (fixed 256 palette + ordered dither)": [
+    "Escolha a conversão: Moderna (image-q) ou Pixel (paleta fixa de 256 cores e tramado ordenado).",
+    "Elige la conversión: Moderna (image-q) o Píxel (paleta fija de 256 colores y tramado ordenado).",
+    "Επιλέξτε μετατροπή: Σύγχρονη (image-q) ή Pixel (σταθερή παλέτα 256 χρωμάτων και διατεταγμένο dithering)."
+  ],
+  "Quick settings for converting to BMP 256 colors (depends on Conversion)": [
+    "Ajustes rápidos para converter em BMP de 256 cores, conforme o tipo de conversão.",
+    "Ajustes rápidos para convertir a BMP de 256 colores, según el tipo de conversión.",
+    "Γρήγορες ρυθμίσεις μετατροπής σε BMP 256 χρωμάτων, ανάλογα με τον τύπο μετατροπής."
+  ],
+  "Balanced": [
+    "Equilibrado",
+    "Equilibrado",
+    "Ισορροπημένη"
+  ],
+  "Simple": [
+    "Simples",
+    "Simple",
+    "Απλή"
+  ],
+  "Complex": [
+    "Complexo",
+    "Complejo",
+    "Σύνθετη"
+  ],
+  "Legacy": [
+    "Clássico",
+    "Clásico",
+    "Κλασική"
+  ],
+  "More conversion controls for 24×12 icons": [
+    "Mais opções de conversão para ícones de 24×12",
+    "Más opciones de conversión para iconos de 24×12",
+    "Περισσότερες επιλογές μετατροπής για εικονίδια 24×12"
+  ],
+  "Reset": [
+    "Redefinir",
+    "Restablecer",
+    "Επαναφορά"
+  ],
+  "Image URL (http/https)": [
+    "URL da imagem (http/https)",
+    "URL de la imagen (http/https)",
+    "URL εικόνας (http/https)"
+  ],
+  "Load an image from a direct URL. Some sites block access due to CORS.": [
+    "Carregue uma imagem por um link direto. Alguns sites bloqueiam o acesso por CORS.",
+    "Carga una imagen desde un enlace directo. Algunos sitios bloquean el acceso por CORS.",
+    "Φορτώστε μια εικόνα από απευθείας σύνδεσμο. Ορισμένοι ιστότοποι αποκλείουν την πρόσβαση μέσω CORS."
+  ],
+  "Load": [
+    "Carregar",
+    "Cargar",
+    "Φόρτωση"
+  ],
+  "Tip: paste (Ctrl+V) or drag & drop an image anywhere on the page.": [
+    "Dica: cole com Ctrl+V ou arraste uma imagem para qualquer lugar da página.",
+    "Consejo: pega con Ctrl+V o arrastra una imagen a cualquier lugar de la página.",
+    "Συμβουλή: κάντε επικόλληση με Ctrl+V ή σύρετε μια εικόνα οπουδήποτε στη σελίδα."
+  ],
+  "Smoothing": [
+    "Suavização",
+    "Suavizado",
+    "Εξομάλυνση"
+  ],
+  "Adds a subtle pixel pattern to smooth color transitions in a 24×12 256-color BMP.": [
+    "Adiciona um padrão discreto de pixels para suavizar as transições de cor em um BMP 24×12 de 256 cores.",
+    "Añade un patrón sutil de píxeles para suavizar las transiciones de color en un BMP de 24×12 y 256 colores.",
+    "Προσθέτει ένα διακριτικό μοτίβο pixel για ομαλότερες χρωματικές μεταβάσεις σε BMP 24×12 με 256 χρώματα."
+  ],
+  "Off": [
+    "Desativado",
+    "Desactivado",
+    "Ανενεργό"
+  ],
+  "Pattern 4×4": [
+    "Padrão 4×4",
+    "Patrón 4×4",
+    "Μοτίβο 4×4"
+  ],
+  "Pattern 8×8": [
+    "Padrão 8×8",
+    "Patrón 8×8",
+    "Μοτίβο 8×8"
+  ],
+  "Smooth (Atkinson)": [
+    "Suave (Atkinson)",
+    "Suave (Atkinson)",
+    "Ομαλή (Atkinson)"
+  ],
+  "Smooth (Floyd–Steinberg)": [
+    "Suave (Floyd–Steinberg)",
+    "Suave (Floyd–Steinberg)",
+    "Ομαλή (Floyd–Steinberg)"
+  ],
+  "Strength": [
+    "Intensidade",
+    "Intensidad",
+    "Ένταση"
+  ],
+  "Controls how strong the smoothing pattern is. Lower = cleaner pixels, higher = smoother gradients.": [
+    "Controla a intensidade do padrão. Um valor menor deixa os pixels mais limpos, um maior suaviza os degradês.",
+    "Controla la intensidad del patrón. Un valor bajo deja píxeles más limpios; uno alto suaviza los degradados.",
+    "Ρυθμίζει την ένταση του μοτίβου. Οι χαμηλές τιμές δίνουν πιο καθαρά pixel, οι υψηλές πιο ομαλές διαβαθμίσεις."
+  ],
+  "Brightness": [
+    "Brilho",
+    "Brillo",
+    "Φωτεινότητα"
+  ],
+  "Adjusts brightness before conversion.": [
+    "Ajusta o brilho antes da conversão.",
+    "Ajusta el brillo antes de la conversión.",
+    "Ρυθμίζει τη φωτεινότητα πριν από τη μετατροπή."
+  ],
+  "Decrease brightness": [
+    "Diminuir brilho",
+    "Reducir brillo",
+    "Μείωση φωτεινότητας"
+  ],
+  "Increase brightness": [
+    "Aumentar brilho",
+    "Aumentar brillo",
+    "Αύξηση φωτεινότητας"
+  ],
+  "Contrast": [
+    "Contraste",
+    "Contraste",
+    "Αντίθεση"
+  ],
+  "Adjusts contrast before conversion.": [
+    "Ajusta o contraste antes da conversão.",
+    "Ajusta el contraste antes de la conversión.",
+    "Ρυθμίζει την αντίθεση πριν από τη μετατροπή."
+  ],
+  "Decrease contrast": [
+    "Diminuir contraste",
+    "Reducir contraste",
+    "Μείωση αντίθεσης"
+  ],
+  "Increase contrast": [
+    "Aumentar contraste",
+    "Aumentar contraste",
+    "Αύξηση αντίθεσης"
+  ],
+  "Rotate left": [
+    "Girar à esquerda",
+    "Girar a la izquierda",
+    "Περιστροφή αριστερά"
+  ],
+  "Rotate right": [
+    "Girar à direita",
+    "Girar a la derecha",
+    "Περιστροφή δεξιά"
+  ],
+  "Invert colors": [
+    "Inverter cores",
+    "Invertir colores",
+    "Αντιστροφή χρωμάτων"
+  ],
+  "Smoother resize": [
+    "Redimensionamento suave",
+    "Redimensionado suave",
+    "Ομαλή αλλαγή μεγέθους"
+  ],
+  "Resizes in two steps so the 24×12 icon keeps cleaner pixels.": [
+    "Redimensiona em duas etapas para preservar pixels mais limpos no ícone de 24×12.",
+    "Redimensiona en dos pasos para conservar píxeles más limpios en el icono de 24×12.",
+    "Αλλάζει το μέγεθος σε δύο βήματα ώστε το εικονίδιο 24×12 να έχει πιο καθαρά pixel."
+  ],
+  "Balance colors": [
+    "Equilibrar cores",
+    "Equilibrar colores",
+    "Εξισορρόπηση χρωμάτων"
+  ],
+  "Keeps the icon from getting too dark or too pale after conversion.": [
+    "Evita que o ícone fique escuro ou desbotado demais após a conversão.",
+    "Evita que el icono quede demasiado oscuro o apagado tras la conversión.",
+    "Αποτρέπει το υπερβολικό σκούρυνμα ή ξεθώριασμα του εικονιδίου κατά τη μετατροπή."
+  ],
+  "Better color match": [
+    "Cores mais fiéis",
+    "Colores más fieles",
+    "Πιστότερα χρώματα"
+  ],
+  "Improves color matching for 256-color conversion (often looks cleaner on emblems).": [
+    "Melhora a correspondência das cores na conversão para 256 cores, o que costuma deixar os emblemas mais limpos.",
+    "Mejora la correspondencia al convertir a 256 colores, lo que suele dar un resultado más limpio.",
+    "Βελτιώνει την αντιστοίχιση στη μετατροπή σε 256 χρώματα και συχνά δίνει πιο καθαρό έμβλημα."
+  ],
+  "Subtle noise": [
+    "Ruído sutil",
+    "Ruido sutil",
+    "Διακριτικός θόρυβος"
+  ],
+  "Adds a tiny bit of noise to reduce visible patterns after smoothing.": [
+    "Adiciona um pouco de ruído para reduzir os padrões visíveis após a suavização.",
+    "Añade un poco de ruido para reducir los patrones visibles tras el suavizado.",
+    "Προσθέτει λίγο θόρυβο για να μειώσει τα ορατά μοτίβα μετά την εξομάλυνση."
+  ],
+  "Sharpen edges": [
+    "Realçar bordas",
+    "Realzar bordes",
+    "Όξυνση περιγραμμάτων"
+  ],
+  "Slightly sharpens edges so the crest outline stays crisp at 24×12.": [
+    "Realça levemente as bordas para manter o contorno nítido em 24×12.",
+    "Realza ligeramente los bordes para mantener nítido el contorno en 24×12.",
+    "Οξύνει ελαφρά τα περιγράμματα ώστε το έμβλημα να παραμένει ευκρινές σε 24×12."
+  ],
+  "Pick color": [
+    "Escolher cor",
+    "Elegir color",
+    "Επιλογή χρώματος"
+  ],
+  "Pencil": [
+    "Lápis",
+    "Lápiz",
+    "Μολύβι"
+  ],
+  "Grid": [
+    "Grade",
+    "Cuadrícula",
+    "Πλέγμα"
+  ],
+  "Undo": [
+    "Desfazer",
+    "Deshacer",
+    "Αναίρεση"
+  ],
+  "Redo": [
+    "Refazer",
+    "Rehacer",
+    "Επανάληψη"
+  ],
+  "Cleanup pixels": [
+    "Limpar pixels",
+    "Limpiar píxeles",
+    "Καθαρισμός pixel"
+  ],
+  "Removes single stray pixels after conversion (good for tiny icons).": [
+    "Remove pixels isolados após a conversão, útil em ícones pequenos.",
+    "Elimina píxeles aislados tras la conversión, algo útil en iconos pequeños.",
+    "Αφαιρεί μεμονωμένα pixel μετά τη μετατροπή, κάτι χρήσιμο για μικρά εικονίδια."
+  ],
+  "Crop": [
+    "Recorte",
+    "Recorte",
+    "Περικοπή"
+  ],
+  "True size": [
+    "Tamanho real",
+    "Tamaño real",
+    "Πραγματικό μέγεθος"
+  ],
+  "Lineage 2 crest / emblem / icon maker (BMP 256)": [
+    "Criador de emblemas e ícones para Lineage 2 (BMP 256)",
+    "Creador de emblemas e iconos para Lineage 2 (BMP 256)",
+    "Δημιουργία εμβλημάτων και εικονιδίων Lineage 2 (BMP 256)"
+  ],
+  "Create clan crests and alliance emblems/icons directly in your browser. No install, no registration.": [
+    "Crie emblemas de clã e de aliança no navegador. Sem instalação nem cadastro.",
+    "Crea emblemas de clan y alianza en el navegador. Sin instalación ni registro.",
+    "Δημιουργήστε εμβλήματα κλαν και συμμαχίας στον browser. Χωρίς εγκατάσταση ή εγγραφή."
+  ],
+  "Sizes & requirements": [
+    "Tamanhos e requisitos",
+    "Tamaños y requisitos",
+    "Μεγέθη και απαιτήσεις"
+  ],
+  "Clan crest": [
+    "Emblema de clã",
+    "Emblema de clan",
+    "Έμβλημα κλαν"
+  ],
+  "upload in-game": [
+    "enviar no jogo",
+    "cargar en el juego",
+    "μεταφόρτωση στο παιχνίδι"
+  ],
+  "Alliance emblem": [
+    "Emblema de aliança",
+    "Emblema de alianza",
+    "Έμβλημα συμμαχίας"
+  ],
+  "24×12 layout": [
+    "Layout 24×12",
+    "Diseño de 24×12",
+    "Διάταξη 24×12"
+  ],
+  "design clan+alliance together and download 3 BMPs (24×12 preview + 16×12 + 8×12)": [
+    "crie as duas partes juntas e baixe 3 BMPs (prévia 24×12 + 16×12 + 8×12)",
+    "diseña ambas partes juntas y descarga 3 BMP (vista previa de 24×12 + 16×12 + 8×12)",
+    "σχεδιάστε τα δύο μέρη μαζί και κατεβάστε 3 BMP (προεπισκόπηση 24×12 + 16×12 + 8×12)"
+  ],
+  "FAQ": [
+    "Perguntas frequentes",
+    "Preguntas frecuentes",
+    "Συχνές ερωτήσεις"
+  ],
+  "Why does crop matter so much?": [
+    "Por que o recorte é tão importante?",
+    "¿Por qué es tan importante el recorte?",
+    "Γιατί είναι τόσο σημαντική η περικοπή;"
+  ],
+  "Because the final icon is tiny (16×12 / 8×12). A small shift changes readability a lot.": [
+    "O ícone final é minúsculo (16×12 ou 8×12). Um pequeno deslocamento pode mudar muito a legibilidade.",
+    "El icono final es diminuto (16×12 u 8×12). Un pequeño desplazamiento puede cambiar mucho la legibilidad.",
+    "Το τελικό εικονίδιο είναι πολύ μικρό (16×12 ή 8×12). Μια μικρή μετατόπιση μπορεί να αλλάξει πολύ την αναγνωσιμότητα."
+  ],
+  "What format do Lineage 2 servers usually need?": [
+    "Qual formato os servidores de Lineage 2 costumam exigir?",
+    "¿Qué formato suelen pedir los servidores de Lineage 2?",
+    "Ποια μορφή απαιτούν συνήθως οι διακομιστές του Lineage 2;"
+  ],
+  "Most servers accept BMP 8‑bit (256 colors). In Lineage 2 you upload 16×12 (clan) and 8×12 (alliance) separately; use 24×12 layout mode to export both in one click.": [
+    "A maioria aceita BMP de 8 bits (256 cores). Envie separadamente o arquivo de 16×12 do clã e o de 8×12 da aliança. Use o layout 24×12 para exportar os dois de uma vez.",
+    "La mayoría acepta BMP de 8 bits (256 colores). Carga por separado el archivo de 16×12 del clan y el de 8×12 de la alianza. Usa el diseño de 24×12 para exportar ambos de una vez.",
+    "Οι περισσότεροι δέχονται BMP 8 bit (256 χρώματα). Μεταφορτώστε χωριστά το αρχείο 16×12 του κλαν και το 8×12 της συμμαχίας. Χρησιμοποιήστε τη διάταξη 24×12 για κοινή εξαγωγή."
+  ],
+  "Guide (tips + requirements)": [
+    "Guia (dicas e requisitos)",
+    "Guía (consejos y requisitos)",
+    "Οδηγός (συμβουλές και απαιτήσεις)"
+  ],
+  "Gallery": [
+    "Galeria",
+    "Galería",
+    "Συλλογή"
+  ],
+  "Back": [
+    "Voltar",
+    "Volver",
+    "Επιστροφή"
+  ],
+  "Privacy Policy": [
+    "Política de Privacidade",
+    "Política de privacidad",
+    "Πολιτική απορρήτου"
+  ],
+  "Terms of Service": [
+    "Termos de Uso",
+    "Términos de uso",
+    "Όροι χρήσης"
+  ],
+  "Cookies": [
+    "Cookies",
+    "Cookies",
+    "Cookies"
+  ],
+  "How to use": [
+    "Como usar",
+    "Cómo usar",
+    "Οδηγίες χρήσης"
+  ],
+  "Enter an image URL.": [
+    "Digite a URL de uma imagem.",
+    "Introduce la URL de una imagen.",
+    "Εισαγάγετε τη διεύθυνση URL μιας εικόνας."
+  ],
+  "Invalid data URL. Use data:image/...": [
+    "URL de dados inválida. Use data:image/...",
+    "URL de datos inválida. Usa data:image/...",
+    "Μη έγκυρο URL δεδομένων. Χρησιμοποιήστε data:image/..."
+  ],
+  "Only http(s) URLs are supported.": [
+    "Só são aceitas URLs http(s).",
+    "Solo se admiten URLs http(s).",
+    "Υποστηρίζονται μόνο URL http(s)."
+  ],
+  "Invalid URL format.": [
+    "Formato de URL inválido.",
+    "Formato de URL inválido.",
+    "Μη έγκυρη μορφή URL."
+  ],
+  "This link does not point to an image.": [
+    "O link não aponta para uma imagem.",
+    "El enlace no lleva a una imagen.",
+    "Ο σύνδεσμος δεν οδηγεί σε εικόνα."
+  ],
+  "Failed to load image. The site may block access (CORS) or the network request failed.": [
+    "Não foi possível carregar a imagem. O site pode bloquear o acesso (CORS) ou pode ter ocorrido um erro de rede.",
+    "No se pudo cargar la imagen. Puede que el sitio bloquee el acceso (CORS) o que haya un error de red.",
+    "Η εικόνα δεν φορτώθηκε. Ο ιστότοπος ίσως αποκλείει την πρόσβαση (CORS) ή παρουσιάστηκε σφάλμα δικτύου."
+  ],
+  "Request timed out. Try another URL or upload the file.": [
+    "Tempo de espera esgotado. Tente outra URL ou envie o arquivo.",
+    "Se agotó el tiempo de espera. Prueba otra URL o sube el archivo.",
+    "Έληξε ο χρόνος αναμονής. Δοκιμάστε άλλο URL ή μεταφορτώστε το αρχείο."
+  ],
+  "Image is too large. Please use a smaller file.": [
+    "A imagem é grande demais. Use um arquivo menor.",
+    "La imagen es demasiado grande. Usa un archivo más pequeño.",
+    "Η εικόνα είναι πολύ μεγάλη. Χρησιμοποιήστε μικρότερο αρχείο."
+  ],
+  "Failed to fetch image from this URL.": [
+    "Não foi possível obter a imagem nesse endereço.",
+    "No se pudo obtener la imagen desde esa URL.",
+    "Δεν ήταν δυνατή η ανάκτηση της εικόνας από αυτό το URL."
+  ],
+  "Failed to load image from this URL.": [
+    "Não foi possível carregar a imagem dessa URL.",
+    "No se pudo cargar la imagen desde esa URL.",
+    "Δεν ήταν δυνατή η φόρτωση της εικόνας από αυτό το URL."
+  ],
+  "CrestMaker is a free online tool for Lineage 2 crests/emblems/icons. Export BMP 8‑bit (256 colors): 16×12 for clan and 8×12 for alliance. Use 24×12 layout mode to design both and download separate files.": [
+    "O CrestMaker é uma ferramenta online gratuita para criar emblemas de Lineage 2. Exporte BMP de 8 bits (256 cores): 16×12 para clã e 8×12 para aliança. Use o layout 24×12 para preparar os dois e baixar arquivos separados.",
+    "CrestMaker es una herramienta en línea gratuita para crear emblemas de Lineage 2. Exporta BMP de 8 bits (256 colores): 16×12 para clan y 8×12 para alianza. Usa el diseño de 24×12 para preparar ambos y descargar los archivos por separado.",
+    "Το CrestMaker είναι ένα δωρεάν διαδικτυακό εργαλείο για εμβλήματα Lineage 2. Εξαγάγετε BMP 8 bit (256 χρώματα): 16×12 για κλαν και 8×12 για συμμαχία. Χρησιμοποιήστε τη διάταξη 24×12 για να σχεδιάσετε και τα δύο και να κατεβάσετε χωριστά αρχεία."
+  ],
+  "Cookie preferences": [
+    "Preferências de cookies",
+    "Preferencias de cookies",
+    "Προτιμήσεις cookies"
+  ],
+  "Choose which cookies you allow. You can change your choice anytime.": [
+    "Escolha quais cookies permitir. Você pode alterar sua escolha a qualquer momento.",
+    "Elige qué cookies permites. Puedes cambiar tu elección en cualquier momento.",
+    "Επιλέξτε ποια cookies επιτρέπετε. Μπορείτε να αλλάξετε την επιλογή ανά πάσα στιγμή."
+  ],
+  "Essential": [
+    "Essenciais",
+    "Esenciales",
+    "Απαραίτητα"
+  ],
+  "Required for the site to work (saved settings).": [
+    "Necessários para o site funcionar e salvar as configurações.",
+    "Necesarias para el funcionamiento del sitio y para guardar los ajustes.",
+    "Απαιτούνται για τη λειτουργία του ιστότοπου και την αποθήκευση ρυθμίσεων."
+  ],
+  "Always on": [
+    "Sempre ativos",
+    "Siempre activas",
+    "Πάντα ενεργά"
+  ],
+  "Analytics": [
+    "Análise",
+    "Analítica",
+    "Αναλυτικά"
+  ],
+  "Helps us understand usage (if enabled in the future).": [
+    "Ajudam a entender o uso do site, se forem ativados no futuro.",
+    "Ayudan a entender el uso del sitio si se activan en el futuro.",
+    "Βοηθούν στην κατανόηση της χρήσης, εάν ενεργοποιηθούν στο μέλλον."
+  ],
+  "Advertising": [
+    "Publicidade",
+    "Publicidad",
+    "Διαφήμιση"
+  ],
+  "Used for ads personalization (e.g., Google AdSense) if enabled.": [
+    "Usados para personalizar anúncios (por exemplo, Google AdSense), se ativados.",
+    "Sirven para personalizar anuncios (por ejemplo, Google AdSense), si se activan.",
+    "Χρησιμοποιούνται για την εξατομίκευση διαφημίσεων (π.χ. Google AdSense), εάν ενεργοποιηθούν."
+  ],
+  "Cancel": [
+    "Cancelar",
+    "Cancelar",
+    "Ακύρωση"
+  ],
+  "Save": [
+    "Salvar",
+    "Guardar",
+    "Αποθήκευση"
+  ],
+  "Save & continue": [
+    "Salvar e continuar",
+    "Guardar y continuar",
+    "Αποθήκευση και συνέχεια"
+  ],
+  "We use cookies to remember your preferences and to improve the tool. You can accept all cookies or manage optional ones.": [
+    "Usamos cookies para lembrar suas preferências e melhorar a ferramenta. Você pode aceitar todos ou configurar os opcionais.",
+    "Usamos cookies para recordar tus preferencias y mejorar la herramienta. Puedes aceptarlas todas o configurar las opcionales.",
+    "Χρησιμοποιούμε cookies για να θυμόμαστε τις προτιμήσεις σας και να βελτιώνουμε το εργαλείο. Μπορείτε να τα αποδεχτείτε όλα ή να ρυθμίσετε τα προαιρετικά."
+  ],
+  "Learn more": [
+    "Saiba mais",
+    "Más información",
+    "Μάθετε περισσότερα"
+  ],
+  "Manage options": [
+    "Gerenciar opções",
+    "Configurar opciones",
+    "Διαχείριση επιλογών"
+  ],
+  "Reject optional": [
+    "Recusar opcionais",
+    "Rechazar opcionales",
+    "Απόρριψη προαιρετικών"
+  ],
+  "Accept all": [
+    "Aceitar todos",
+    "Aceptar todas",
+    "Αποδοχή όλων"
+  ],
+  "I made a clan crest on CrestMaker: https://crestmaker.org": [
+    "Criei um emblema de clã no CrestMaker: https://crestmaker.org",
+    "Creé un emblema de clan en CrestMaker: https://crestmaker.org",
+    "Δημιούργησα έμβλημα κλαν στο CrestMaker: https://crestmaker.org"
+  ],
+  "More info": [
+    "Mais informações",
+    "Más información",
+    "Περισσότερες πληροφορίες"
+  ],
+  "Language": [
+    "Idioma",
+    "Idioma",
+    "Γλώσσα"
+  ],
+  "Guide": [
+    "Guia",
+    "Guía",
+    "Οδηγός"
+  ],
+  "Modern": [
+    "Moderna",
+    "Moderna",
+    "Σύγχρονη"
+  ],
+  "Pixel": [
+    "Pixel",
+    "Píxel",
+    "Pixel"
+  ],
+  "Clean": [
+    "Limpo",
+    "Limpio",
+    "Καθαρό"
+  ],
+  "Crisp": [
+    "Nítido",
+    "Nítido",
+    "Ευκρινές"
+  ],
+  "Stable": [
+    "Estável",
+    "Estable",
+    "Σταθερό"
+  ],
+  "Indexed": [
+    "Indexado",
+    "Indexado",
+    "Με ευρετήριο"
+  ],
+  "Editor": [
+    "Editor",
+    "Editor",
+    "Επεξεργαστής"
+  ],
+  "Editor tools": [
+    "Ferramentas de edição",
+    "Herramientas de edición",
+    "Εργαλεία επεξεργασίας"
+  ],
+  "Popular colors": [
+    "Cores mais usadas",
+    "Colores más usados",
+    "Συχνότερα χρώματα"
+  ],
+  "Current color": [
+    "Cor atual",
+    "Color actual",
+    "Τρέχον χρώμα"
+  ],
+  "Use crop": [
+    "Usar recorte",
+    "Usar recorte",
+    "Χρήση περικοπής"
+  ],
+  "Result": [
+    "Resultado",
+    "Resultado",
+    "Αποτέλεσμα"
+  ],
+  "zoom": [
+    "ampliado",
+    "ampliado",
+    "μεγέθυνση"
+  ],
+  "Game preview": [
+    "Prévia no jogo",
+    "Vista previa en el juego",
+    "Προεπισκόπηση στο παιχνίδι"
+  ],
+  "Reset advanced settings?": [
+    "Redefinir os ajustes avançados?",
+    "¿Restablecer los ajustes avanzados?",
+    "Επαναφορά σύνθετων ρυθμίσεων;"
+  ],
+  "This will restore default values for the current preset.": [
+    "Isso restaura os valores padrão da predefinição atual.",
+    "Se restaurarán los valores predeterminados del ajuste actual.",
+    "Θα επανέλθουν οι προεπιλεγμένες τιμές της τρέχουσας ρύθμισης."
+  ],
+  "8‑bit / 256 colors": [
+    "8 bits / 256 cores",
+    "8 bits / 256 colores",
+    "8 bit / 256 χρώματα"
+  ],
+  "A small starter pack of ready Lineage 2 crest layouts (emblems/icons).": [
+    "Uma pequena coleção de emblemas prontos para Lineage 2.",
+    "Una pequeña colección de emblemas listos para Lineage 2.",
+    "Μια μικρή συλλογή έτοιμων εμβλημάτων για το Lineage 2."
+  ],
+  "Click any card to download ready BMP files for the game (24×12 preview + 16×12 clan + 8×12 alliance).": [
+    "Clique em um cartão para baixar BMPs prontos para o jogo (prévia 24×12, clã 16×12 e aliança 8×12).",
+    "Haz clic en una tarjeta para descargar BMP listos para el juego (vista previa de 24×12, clan de 16×12 y alianza de 8×12).",
+    "Κάντε κλικ σε μια κάρτα για λήψη BMP έτοιμων για το παιχνίδι (προεπισκόπηση 24×12, κλαν 16×12 και συμμαχία 8×12)."
+  ],
+  "Open the tool.": [
+    "Abra a ferramenta.",
+    "Abre la herramienta.",
+    "Ανοίξτε το εργαλείο."
+  ],
+  "Choose the size of an emblem you want to create: 24×12 or 16×12.": [
+    "Escolha o tamanho do emblema: 24×12 ou 16×12.",
+    "Elige el tamaño del emblema: 24×12 o 16×12.",
+    "Επιλέξτε το μέγεθος του εμβλήματος: 24×12 ή 16×12."
+  ],
+  "Upload an image you want to turn into an icon/emblem.": [
+    "Envie a imagem que quer transformar em emblema.",
+    "Sube la imagen que quieras convertir en un emblema.",
+    "Μεταφορτώστε την εικόνα που θέλετε να μετατρέψετε σε έμβλημα."
+  ],
+  "Select the area of the image.": [
+    "Selecione a área da imagem.",
+    "Selecciona el área de la imagen.",
+    "Επιλέξτε την περιοχή της εικόνας."
+  ],
+  "Download ready BMP files you can use in the game.": [
+    "Baixe os arquivos BMP prontos para usar no jogo.",
+    "Descarga los archivos BMP listos para usar en el juego.",
+    "Κατεβάστε τα αρχεία BMP που είναι έτοιμα για χρήση στο παιχνίδι."
+  ],
+  "Open the tool": [
+    "Abrir ferramenta",
+    "Abrir herramienta",
+    "Άνοιγμα εργαλείου"
+  ],
+  "Crest preview": [
+    "Prévia do emblema",
+    "Vista previa del emblema",
+    "Προεπισκόπηση εμβλήματος"
+  ],
+  "Download": [
+    "Baixar",
+    "Descargar",
+    "Λήψη"
+  ],
+  "Switch theme": [
+    "Alternar tema",
+    "Cambiar tema",
+    "Αλλαγή θέματος"
+  ],
+  "Go to home": [
+    "Ir para o início",
+    "Ir al inicio",
+    "Μετάβαση στην αρχική"
+  ],
+  "All rights reserved.": [
+    "Todos os direitos reservados.",
+    "Todos los derechos reservados.",
+    "Με επιφύλαξη παντός δικαιώματος."
+  ],
+  "Server returned {status}.": [
+    "O servidor respondeu com {status}.",
+    "El servidor devolvió {status}.",
+    "Ο διακομιστής επέστρεψε {status}."
+  ],
+  "Dark": [
+    "Escuro",
+    "Oscuro",
+    "Σκούρο"
+  ],
+  "Light": [
+    "Claro",
+    "Claro",
+    "Φωτεινό"
+  ],
+  "Email": [
+    "E-mail",
+    "Correo electrónico",
+    "Email"
+  ],
+  "Share CrestMaker": [
+    "Compartilhar CrestMaker",
+    "Compartir CrestMaker",
+    "Κοινοποίηση του CrestMaker"
+  ],
+  "Share on": [
+    "Compartilhar no",
+    "Compartir en",
+    "Κοινοποίηση στο"
+  ],
+  "Template": [
+    "Modelo",
+    "Plantilla",
+    "Πρότυπο"
+  ],
+  "Crop comparison": [
+    "Comparação de recortes",
+    "Comparación de recortes",
+    "Σύγκριση περικοπών"
+  ],
+  "Preset comparison": [
+    "Comparação de predefinições",
+    "Comparación de ajustes predefinidos",
+    "Σύγκριση προεπιλογών"
+  ],
+  "YouTube video": [
+    "Vídeo do YouTube",
+    "Vídeo de YouTube",
+    "Βίντεο YouTube"
+  ],
+  "GDPR": [
+    "GDPR",
+    "RGPD",
+    "ΓΚΠΔ"
+  ],
+  "Advanced": [
+    "Avançado",
+    "Avanzado",
+    "Για προχωρημένους"
+  ]
+}

@@ -3,7 +3,7 @@ import type { CrestMode, PipelineMode } from "../../types/types";
 
 export type ToolViewCtx = {
   // i18n / html helpers
-  t: (en: string, ru: string, ua: string) => string;
+  t: (en: string, ru?: string, ua?: string) => string;
   escapeHtml: (s: string) => string;
   tipAttr: (en: string, ru: string, ua: string) => string;
   helpHtml: (en: string, ru: string, ua: string) => string;
@@ -75,8 +75,8 @@ export function renderToolView(ctx: ToolViewCtx): string {
           )}>
             <span class="lbl-ico"><img class="ico" src="/icons/mode.svg" width="18" height="18" alt="" aria-hidden="true"/></span>
             <select data-testid="pipeline" id="pipeline">
-              <option value="old" ${ctx.pipeline === "old" ? "selected" : ""}>Modern</option>
-              <option value="pixel" ${ctx.pipeline === "pixel" ? "selected" : ""}>Pixel</option>
+              <option value="old" ${ctx.pipeline === "old" ? "selected" : ""}>${escapeHtml(t("Modern"))}</option>
+              <option value="pixel" ${ctx.pipeline === "pixel" ? "selected" : ""}>${escapeHtml(t("Pixel"))}</option>
             </select>
           </div>
 
@@ -89,10 +89,10 @@ export function renderToolView(ctx: ToolViewCtx): string {
             <select data-testid="preset" id="preset">
               ${isPixel
                 ? `
-                  <option value="pixel-clean" ${ctx.pixelPreset === "pixel-clean" ? "selected" : ""}>Clean</option>
-                  <option value="pixel-crisp" ${ctx.pixelPreset === "pixel-crisp" ? "selected" : ""}>Crisp</option>
-                  <option value="pixel-stable" ${ctx.pixelPreset === "pixel-stable" ? "selected" : ""}>Stable</option>
-                  <option value="pixel-indexed" ${ctx.pixelPreset === "pixel-indexed" ? "selected" : ""}>Indexed</option>`
+                  <option value="pixel-clean" ${ctx.pixelPreset === "pixel-clean" ? "selected" : ""}>${escapeHtml(t("Clean"))}</option>
+                  <option value="pixel-crisp" ${ctx.pixelPreset === "pixel-crisp" ? "selected" : ""}>${escapeHtml(t("Crisp"))}</option>
+                  <option value="pixel-stable" ${ctx.pixelPreset === "pixel-stable" ? "selected" : ""}>${escapeHtml(t("Stable"))}</option>
+                  <option value="pixel-indexed" ${ctx.pixelPreset === "pixel-indexed" ? "selected" : ""}>${escapeHtml(t("Indexed"))}</option>`
                 : `
                   <option value="balanced" selected>${escapeHtml(t("Balanced","Баланс","Баланс"))}</option>
                   <option value="simple">${escapeHtml(t("Simple","Обычно","Простий"))}</option>
@@ -107,18 +107,13 @@ export function renderToolView(ctx: ToolViewCtx): string {
             "Больше настроек конвертации для иконки 24×12",
             "Більше налаштувань конвертації для іконки 24×12"
           )}>
-            <span class="lbl-ico"><img class="ico" src="/icons/settings.svg" width="16" height="16" alt="" aria-hidden="true"/>${escapeHtml(t("Advances","Дополнительно","Додатково"))}</span>
+            <span class="lbl-ico"><img class="ico" src="/icons/settings.svg" width="16" height="16" alt="" aria-hidden="true"/>${escapeHtml(t("Advanced","Дополнительно","Додатково"))}</span>
             <input data-testid="advanced" id="advanced" type="checkbox" ${ctx.advancedOpen ? "checked" : ""} />
             <span class="track"><span class="thumb"></span></span>
           </label>
 
           <button data-testid="reset-toolbar" id="resetToolbar" class="btn reset-toolbar ${ctx.advancedOpen ? "" : "hidden"}" disabled>${escapeHtml(t("Reset","Сброс","Скинути"))}</button>
 
-          <div class="toolbar-right">
-            <button class="btn ${ctx.currentLang === "en" ? "active" : ""}" data-lang="en">EN</button>
-            <button class="btn ${ctx.currentLang === "ru" ? "active" : ""}" data-lang="ru">RU</button>
-            <button class="btn ${ctx.currentLang === "ua" ? "active" : ""}" data-lang="ua">UA</button>
-          </div>
 
           <!-- Load by URL: keep at the very end of the toolbar so it appears on the bottom row -->
           <div class="url-load toolbar-bottom">
@@ -306,10 +301,10 @@ export function renderToolView(ctx: ToolViewCtx): string {
 
             <!-- Editor (inline, Result-only) -->
             <div class="adv-opt editor-row" id="editorInline">
-              <div class="editor-inline" role="group" aria-label="Editor">
+              <div class="editor-inline" role="group" aria-label="${escapeHtml(t("Editor"))}">
                 <img class="ico editor-ico" src="/icons/image-editor.svg" width="16" height="16" alt="" aria-hidden="true"/>
 
-                <div class="editor-inline-tools" role="toolbar" aria-label="Editor tools">
+                <div class="editor-inline-tools" role="toolbar" aria-label="${escapeHtml(t("Editor tools"))}">
                   <button data-testid="tool-picker" id="toolPicker" class="btn icon" aria-pressed="false" aria-label="${escapeHtml(t("Pick color","Пипетка","Піпетка"))}">
                     <img class="ico" src="/icons/color-picker.svg" width="16" height="16" alt="" aria-hidden="true"/>
                   </button>
@@ -328,9 +323,9 @@ export function renderToolView(ctx: ToolViewCtx): string {
                     <img class="ico" src="/icons/undo-right.svg" width="16" height="16" alt="" aria-hidden="true"/>
                   </button>
                 </div>
-                <div class="editor-inline-popular" aria-label="Popular colors" id="editorPopularColors"></div>
+                <div class="editor-inline-popular" aria-label="${escapeHtml(t("Popular colors"))}" id="editorPopularColors"></div>
 
-                <div class="editor-inline-current" aria-label="Current color">
+                <div class="editor-inline-current" aria-label="${escapeHtml(t("Current color"))}">
                   <span id="editorColorSwatch" class="swatch" aria-hidden="true"></span>
                   <span id="editorColorLabel" class="muted">#000000</span>
                 </div>
@@ -359,7 +354,7 @@ export function renderToolView(ctx: ToolViewCtx): string {
             <div class="card-head">
               <h3 class="h3-with-ico"><img class="ico crop-ico" src="/icons/crop.svg" width="26" height="26" alt="${escapeHtml(t("Crop","Crop","Crop"))}"/> ${ctx.cropLabel}</h3>
               <label class="toggle compact">
-                <span>Use crop</span>
+                <span>${escapeHtml(t("Use crop"))}</span>
                 <input data-testid="use-crop" id="useCrop" type="checkbox" checked />
                 <span class="track"><span class="thumb"></span></span>
               </label>
@@ -375,7 +370,7 @@ export function renderToolView(ctx: ToolViewCtx): string {
           </div>
 
           <div class="card" id="debugCard24">
-            <h3>Result 24×12 (zoom)</h3>
+            <h3>${escapeHtml(t("Result"))} 24×12 (${escapeHtml(t("zoom"))})</h3>
             <div class="zoom-wrap" id="zoomWrap24">
               <canvas data-testid="canvas-result-24" id="dstZoom24" width="240" height="120"></canvas>
               <div class="zoom-cursor hidden" id="zoomCursor24" aria-hidden="true">
@@ -385,7 +380,7 @@ export function renderToolView(ctx: ToolViewCtx): string {
           </div>
 
           <div class="card" id="debugCard16">
-            <h3>Result 16×12 (zoom)</h3>
+            <h3>${escapeHtml(t("Result"))} 16×12 (${escapeHtml(t("zoom"))})</h3>
             <div class="zoom-wrap" id="zoomWrap16">
               <canvas data-testid="canvas-result-16" id="dstZoom16" width="160" height="120"></canvas>
               <div class="zoom-cursor hidden" id="zoomCursor16" aria-hidden="true">
@@ -396,7 +391,7 @@ export function renderToolView(ctx: ToolViewCtx): string {
 
           <div class="card full" id="previewCard">
             <div class="preview-head">
-              <h3>Game preview</h3>
+              <h3>${escapeHtml(t("Game preview"))}</h3>
               <div class="muted hidden">Template: <b>${ctx.templateName}</b> (2560×1440, UI=1280×720)</div>
             </div>
             <div class="preview-wrap">
@@ -407,11 +402,11 @@ export function renderToolView(ctx: ToolViewCtx): string {
 
         <div data-testid="reset-modal" id="confirmModal" class="modal hidden" role="dialog" aria-modal="true">
           <div class="modal-card">
-            <h3>Reset advanced settings?</h3>
-            <p class="muted">This will restore default values for the current preset.</p>
+            <h3>${escapeHtml(t("Reset advanced settings?"))}</h3>
+            <p class="muted">${escapeHtml(t("This will restore default values for the current preset."))}</p>
             <div class="modal-actions">
-              <button data-testid="reset-cancel" id="confirmNo" class="btn">Cancel</button>
-              <button data-testid="reset-confirm" id="confirmYes" class="btn primary">Reset</button>
+              <button data-testid="reset-cancel" id="confirmNo" class="btn">${escapeHtml(t("Cancel"))}</button>
+              <button data-testid="reset-confirm" id="confirmYes" class="btn primary">${escapeHtml(t("Reset"))}</button>
             </div>
           </div>
         </div>
@@ -435,8 +430,8 @@ export function renderToolView(ctx: ToolViewCtx): string {
 
               <h2>${escapeHtml(t("Sizes & requirements", "Размеры и требования", "Розміри та вимоги"))}</h2>
               <ul>
-                <li><strong>${escapeHtml(t("Clan crest", "Клан (crest)", "Клан (crest)"))}:</strong> 16×12 BMP (8‑bit / 256 colors) - ${escapeHtml(t("upload in-game", "загрузка в игре", "завантаження в грі"))}</li>
-                <li><strong>${escapeHtml(t("Alliance emblem", "Альянс (emblem)", "Альянс (emblem)"))}:</strong> 8×12 BMP (8‑bit / 256 colors) - ${escapeHtml(t("upload in-game", "загрузка в игре", "завантаження в грі"))}</li>
+                <li><strong>${escapeHtml(t("Clan crest", "Клан (crest)", "Клан (crest)"))}:</strong> 16×12 BMP (${escapeHtml(t("8‑bit / 256 colors"))}) - ${escapeHtml(t("upload in-game", "загрузка в игре", "завантаження в грі"))}</li>
+                <li><strong>${escapeHtml(t("Alliance emblem", "Альянс (emblem)", "Альянс (emblem)"))}:</strong> 8×12 BMP (${escapeHtml(t("8‑bit / 256 colors"))}) - ${escapeHtml(t("upload in-game", "загрузка в игре", "завантаження в грі"))}</li>
                 <li><strong>${escapeHtml(t("24×12 layout", "Разметка 24×12", "Розмітка 24×12"))}:</strong> ${escapeHtml(t(
                   "design clan+alliance together and download 3 BMPs (24×12 preview + 16×12 + 8×12)",
                   "делайте клан+альянс вместе и скачивайте 3 BMP (превью 24×12 + 16×12 + 8×12)",

@@ -1,7 +1,7 @@
-import type { Lang } from "../i18n";
+import { textFor, type Lang } from "../i18n";
 
 function h(en: string, ru: string, ua: string, lang: Lang) {
-  return lang === "ru" ? ru : lang === "ua" ? ua : en;
+  return textFor(lang, en, ru, ua);
 }
 
 export function iconsHtml(lang: Lang) {
@@ -78,7 +78,7 @@ export function iconsHtml(lang: Lang) {
           const n = String(i + 1).padStart(2, "0");
           return `
             <a class="crest-card" data-gallery-bmp="1" href="/guide/crest_${n}.bmp" download="crest_${n}.bmp">
-              <img class="crest" loading="lazy" decoding="async" src="/guide/crest_${n}.bmp" alt="crest ${n} preview" />
+              <img class="crest" loading="lazy" decoding="async" src="/guide/crest_${n}.bmp" alt="${textFor(lang, "Crest preview")} ${n}" />
             </a>
           `;
         }).join("")}

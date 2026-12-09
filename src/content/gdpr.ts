@@ -1,6 +1,8 @@
-type Lang = "en" | "ru" | "ua";
+import type { Lang } from "../i18n";
+import policyTranslations from "./policy-locales.json";
 
 export function gdprHtml(lang: Lang): string {
+  if (lang === "pt-br" || lang === "es" || lang === "el") return policyTranslations.gdpr[lang];
   const en = `<p>This tool does not collect or process personal data.</p>
 <p>All image processing is performed locally in your browser.</p>
 <p>If you use “Load by URL”, your browser will contact the target website directly to fetch the image. CrestMaker does not proxy or store these requests.</p>

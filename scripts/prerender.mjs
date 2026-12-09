@@ -3,12 +3,14 @@ import { spawn } from "node:child_process";
 import { mkdir, writeFile } from "node:fs/promises";
 import { existsSync } from "node:fs";
 import path from "node:path";
+import locales from "../src/i18n/locales.json" with { type: "json" };
 
 const DIST = path.resolve("dist");
-const BASE_URL = "http://127.0.0.1:4173";
+const port = process.env.PRERENDER_PORT || "4173";
+const BASE_URL = "http://127.0.0.1:" + port;
 
 // Routes to prerender (locale prefixes are part of the path)
-const LANGS = ["en", "ru", "ua"];
+const LANGS = Object.keys(locales);
 const ROUTES = [
   "/",
   "/guide",
@@ -45,7 +47,7 @@ async function main() {
     throw new Error("dist/ not found. Run build first.");
   }
 
-  const preview = spawn(process.platform === "win32" ? "npx.cmd" : "npx", ["vite", "preview", "--host", "127.0.0.1", "--port", "4173", "--strictPort"], {
+  const preview = spawn(process.execPath, [path.resolve("node_modules/vite/bin/vite.js"), "preview", "--host", "127.0.0.1", "--port", port, "--strictPort"], {
     stdio: "ignore",
   });
 

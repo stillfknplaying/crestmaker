@@ -33,6 +33,7 @@ export function initBootstrap({ boot, renderRoute }: Deps) {
 
   // Intercept internal navigation clicks (same-origin anchors)
   document.addEventListener("click", (e) => {
+    if (e.defaultPrevented) return;
     const t = e.target as HTMLElement | null;
     if (!t) return;
 
